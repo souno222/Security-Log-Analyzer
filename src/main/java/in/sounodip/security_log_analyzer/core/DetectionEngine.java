@@ -41,7 +41,7 @@ public final class DetectionEngine {
             Instant lastAlert = lastAlertTimes.get(scope);
             if(recent.size() == THRESHOLD && (lastAlert == null || !lastAlert.isAfter(cutoff))){
                 alerts.add(new Alert(
-                        "PASSWORD_GUESSING","T1110.01","MEDIUM",
+                        "PASSWORD_GUESSING","T1110.001","MEDIUM",
                         event, List.copyOf(recent)
                 ));
                 lastAlertTimes.put(scope, event.occurredAt());
@@ -59,7 +59,7 @@ public final class DetectionEngine {
     public record Alert(
             String rule,
             String technique,
-            String security,
+            String severity,
             SecurityEvent trigger,
             List<SecurityEvent> evidence
     ){}
