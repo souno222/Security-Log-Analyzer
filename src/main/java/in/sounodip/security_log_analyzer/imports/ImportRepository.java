@@ -1,4 +1,4 @@
-package in.sounodip.security_log_analyzer.repository;
+package in.sounodip.security_log_analyzer.imports;
 
 import in.sounodip.security_log_analyzer.core.SecurityEvent;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -80,25 +80,32 @@ public class ImportRepository {
     public void insertEvents(UUID importId, List<SecurityEvent> events) {
         for (SecurityEvent e : events) {
             jdbc.sql("""
-                    INSERT INTO security_events (
-                        import_id, position, occurred_at, host, source_ip,
-                        account, actor, service, kind, credential_signal
-                    ) VALUES (
-                        :importId, :position, :occurredAt, :host, CAST(:sourceIp AS inet),
-                        :account, NULL, :service, :kind, :credentialSignal
-                    )
-                    """)
+        
+                            INSERT INTO security_events (
+            import_id, position, occurred_at, host, source_ip,
+            account, actor, service, kind, credential_signal,
+            windows_event_id, source_record_id, windows_logon_type
+        ) VALUES (
+            :importId, :position, :occurredAt, :host, CAST(:sourceIp AS inet),
+            :account, :actor, :service, :kind, :credentialSignal,
+            :windowsEventId, :sourceRecordId, :windowsLogonType
+        )
+        """)
                     .param("importId", importId)
                     .param("position", e.lineNumber())
                     .param("occurredAt", OffsetDateTime.ofInstant(e.occurredAt(), ZoneOffset.UTC))
                     .param("host", e.host())
                     .param("sourceIp", e.sourceIp(), Types.VARCHAR)
                     .param("account", e.username())
+                    .param("actor", e.actor(), Types.VARCHAR)
                     .param("service", e.service().name())
                     .param("kind", e.kind().name())
-                    .param("credentialSignal", e.kind() == SecurityEvent.Kind.AUTH_FAILURE)
+                    .param("credentialSignal", e.credentialSignal())
+                    .param("windowsEventId", e.windowsEventId(), Types.INTEGER)
+                    .param("sourceRecordId", e.sourceRecordId(), Types.VARCHAR)
+                    .param("windowsLogonType", e.windowsLogonType(), Types.INTEGER)
                     .update();
-        }
+            }
     }
 
     public void markCompleted(UUID id, int accepted, int ignored, int malformed) {

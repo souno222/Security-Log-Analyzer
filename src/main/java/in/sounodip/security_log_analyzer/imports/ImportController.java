@@ -1,6 +1,5 @@
 package in.sounodip.security_log_analyzer.imports;
 
-import in.sounodip.security_log_analyzer.repository.ImportRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

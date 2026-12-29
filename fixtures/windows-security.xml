@@ -1,0 +1,49 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2026-01-15T14:00:00Z"/>
+      <EventRecordID>101</EventRecordID>
+      <Computer>DC-01.corp.local</Computer>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">Alice</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">3</Data>
+      <Data Name="Status">0xC000006D</Data>
+      <Data Name="SubStatus">0xC000006A</Data>
+      <Data Name="IpAddress">192.0.2.50</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4624</EventID>
+      <TimeCreated SystemTime="2026-01-15T14:01:00Z"/>
+      <EventRecordID>102</EventRecordID>
+      <Computer>DC-01.corp.local</Computer>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">Alice</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+      <Data Name="LogonType">2</Data>
+      <Data Name="IpAddress">-</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4720</EventID>
+      <TimeCreated SystemTime="2026-01-15T14:02:00Z"/>
+      <EventRecordID>103</EventRecordID>
+      <Computer>DC-01.corp.local</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">Admin</Data>
+      <Data Name="SubjectDomainName">CORP</Data>
+      <Data Name="TargetUserName">NewUser</Data>
+      <Data Name="TargetDomainName">CORP</Data>
+    </EventData>
+  </Event>
+</Events>

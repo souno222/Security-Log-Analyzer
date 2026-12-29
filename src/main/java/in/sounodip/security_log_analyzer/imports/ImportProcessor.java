@@ -3,7 +3,7 @@ package in.sounodip.security_log_analyzer.imports;
 import in.sounodip.security_log_analyzer.core.DetectionEngine;
 import in.sounodip.security_log_analyzer.core.LinuxAuthParser;
 import in.sounodip.security_log_analyzer.alert.AlertRepository;
-import in.sounodip.security_log_analyzer.repository.ImportRepository;
+import in.sounodip.security_log_analyzer.core.WindowsSecurityParser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -19,7 +19,7 @@ public class ImportProcessor {
     private final TransactionTemplate transactionTemplate;
     private final LinuxAuthParser linuxParser = new LinuxAuthParser();
     private final DetectionEngine detectionEngine = new DetectionEngine();
-
+    private final WindowsSecurityParser windowsParser = new WindowsSecurityParser();
     public ImportProcessor(
             ImportRepository importRepository,
             AlertRepository alertRepository,
@@ -40,11 +40,14 @@ public class ImportProcessor {
         // Parse & detect outside the DB transaction
         LinuxAuthParser.ParseResult parsed;
         try {
-            if (!"LINUX_AUTH".equals(current.sourceFormat())) {
+            if ("LINUX_AUTH".equals(current.sourceFormat())) {
+                String content = new String(current.payload(), StandardCharsets.UTF_8);
+                parsed = linuxParser.parse(content, current.sourceYear(), ZoneId.of(current.sourceZone()));
+            } else if ("WINDOWS_XML".equals(current.sourceFormat())) {
+                parsed = windowsParser.parse(current.payload());
+            } else {
                 throw new IllegalArgumentException("Unsupported format: " + current.sourceFormat());
             }
-            String content = new String(current.payload(), StandardCharsets.UTF_8);
-            parsed = linuxParser.parse(content, current.sourceYear(), ZoneId.of(current.sourceZone()));
         } catch (Exception ex) {
             transactionTemplate.executeWithoutResult(status -> {
                 var locked = importRepository.lockById(importId).orElseThrow();

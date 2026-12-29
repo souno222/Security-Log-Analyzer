@@ -2,11 +2,10 @@ package in.sounodip.security_log_analyzer.alert;
 
 import in.sounodip.security_log_analyzer.core.DetectionEngine;
 import in.sounodip.security_log_analyzer.core.SecurityEvent;
-import in.sounodip.security_log_analyzer.repository.ImportRepository;
+import in.sounodip.security_log_analyzer.imports.ImportRepository;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import java.sql.Types;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;

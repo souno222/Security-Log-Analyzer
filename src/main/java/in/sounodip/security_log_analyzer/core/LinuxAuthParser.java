@@ -64,9 +64,12 @@ public final class LinuxAuthParser {
                     continue;
                 }
 
-                var kind = match.group("action").equals("Failed password")
+                String action = match.group("action");
+                var kind = action.equals("Failed password")
                         ? SecurityEvent.Kind.AUTH_FAILURE
                         : SecurityEvent.Kind.AUTH_SUCCESS;
+                boolean credentialSignal = action.equals("Failed password")
+                        || action.equals("Accepted password");
 
                 events.add(new SecurityEvent(
                         lineNumber,
@@ -74,8 +77,13 @@ public final class LinuxAuthParser {
                         match.group("host").toLowerCase(Locale.ROOT),
                         normalizeIp(match.group("ip")),
                         match.group("user"),
+                        null,
                         SecurityEvent.Service.SSH,
-                        kind));
+                        kind,
+                        credentialSignal,
+                        null,
+                        null,
+                        null));
             } catch (DateTimeException | UnknownHostException ex) {
                 malformed.add(lineNumber);
             }
