@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Import Detail</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+        nav a { margin-right: 1rem; color: #0B545D; font-weight: 600; text-decoration: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">Imports</a>
+    <a href="/alerts">Alerts</a>
+</nav>
+<h1 th:text="${imp.filename}"></h1>
+<p>
+    <strong>Status:</strong> <span th:text="${imp.status}"></span> |
+    <strong>Format:</strong> <span th:text="${imp.sourceFormat}"></span> |
+    <strong>Counts:</strong>
+    Accepted <span th:text="${imp.acceptedCount}"></span>,
+    Ignored <span th:text="${imp.ignoredCount}"></span>,
+    Malformed <span th:text="${imp.malformedCount}"></span>
+</p>
+<p th:if="${imp.errorSummary != null}" style="color:#b91c1c;">
+    <strong>Error:</strong> <span th:text="${imp.errorSummary}"></span>
+</p>
+
+<h2>Normalized Events (first 100)</h2>
+<table>
+    <thead>
+    <tr><th>Pos</th><th>Occurred At (UTC)</th><th>Host</th><th>Source IP</th><th>Account</th><th>Actor</th><th>Service</th><th>Kind</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="ev : ${events}">
+        <td th:text="${ev.position}"></td>
+        <td th:text="${ev.occurredAt}"></td>
+        <td th:text="${ev.host}"></td>
+        <td th:text="${ev.sourceIp != null ? ev.sourceIp : '-'}"></td>
+        <td th:text="${ev.account}"></td>
+        <td th:text="${ev.actor != null ? ev.actor : '-'}"></td>
+        <td th:text="${ev.service}"></td>
+        <td th:text="${ev.kind}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

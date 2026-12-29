@@ -165,6 +165,20 @@ public class ImportRepository {
                 .list();
     }
 
+    public List<ImportRecord> findRecent(int limit) {
+        return jdbc.sql("""
+                SELECT id, fingerprint, filename, source_format, source_year, source_zone,
+                       status, NULL AS payload, accepted_count, ignored_count, malformed_count,
+                       error_summary, created_at, finished_at
+                FROM imports
+                ORDER BY created_at DESC
+                LIMIT :limit
+                """)
+                .param("limit", limit)
+                .query(this::mapImport)
+                .list();
+    }
+
     private ImportRecord mapImport(java.sql.ResultSet rs, int rowNum) throws java.sql.SQLException {
         OffsetDateTime finished = rs.getObject("finished_at", OffsetDateTime.class);
         return new ImportRecord(

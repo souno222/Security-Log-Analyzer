@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alerts</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+        nav a { margin-right: 1rem; color: #0B545D; font-weight: 600; text-decoration: none; }
+        form { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1rem 0; align-items: end; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">Imports</a>
+    <a href="/alerts">Alerts</a>
+</nav>
+<h1>Alerts</h1>
+
+<form method="get" action="/alerts">
+    <label>Severity
+        <select name="severity">
+            <option value="">All</option>
+            <option value="HIGH" th:selected="${severity == 'HIGH'}">HIGH</option>
+            <option value="MEDIUM" th:selected="${severity == 'MEDIUM'}">MEDIUM</option>
+        </select>
+    </label>
+    <label>Rule
+        <select name="rule">
+            <option value="">All</option>
+            <option value="PASSWORD_GUESSING" th:selected="${rule == 'PASSWORD_GUESSING'}">PASSWORD_GUESSING</option>
+            <option value="PASSWORD_SPRAYING" th:selected="${rule == 'PASSWORD_SPRAYING'}">PASSWORD_SPRAYING</option>
+            <option value="SUCCESS_AFTER_FAILURES" th:selected="${rule == 'SUCCESS_AFTER_FAILURES'}">SUCCESS_AFTER_FAILURES</option>
+        </select>
+    </label>
+    <button type="submit">Filter</button>
+</form>
+
+<table>
+    <thead>
+    <tr><th>Rule</th><th>Severity</th><th>ATT&amp;CK</th><th>Host</th><th>Account</th><th>Source IP</th><th>Triggered At</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${alerts}">
+        <td><a th:href="@{/alerts/{id}(id=${a.id})}" th:text="${a.rule}"></a></td>
+        <td th:text="${a.severity}"></td>
+        <td th:text="${a.attackTechnique}"></td>
+        <td th:text="${a.host}"></td>
+        <td th:text="${a.account}"></td>
+        <td th:text="${a.sourceIp}"></td>
+        <td th:text="${a.triggeredAt}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

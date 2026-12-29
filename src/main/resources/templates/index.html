@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Log Analyzer</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+        nav a { margin-right: 1rem; color: #0B545D; font-weight: 600; text-decoration: none; }
+        form { background: #f8fafc; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 6px; margin: 1.5rem 0; }
+        label { display: block; margin-top: 0.75rem; font-weight: 600; }
+        input, select, button { margin-top: 0.25rem; padding: 0.4rem 0.6rem; }
+        button { background: #0B545D; color: #fff; border: none; border-radius: 4px; cursor: pointer; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">Imports</a>
+    <a href="/alerts">Alerts</a>
+</nav>
+<h1>Security Log Analyzer</h1>
+
+<form action="/imports" method="post" enctype="multipart/form-data">
+    <label>Log File
+        <input type="file" name="file" required>
+    </label>
+    <label>Source Format
+        <select name="sourceFormat">
+            <option value="LINUX_AUTH">Linux auth.log</option>
+            <option value="WINDOWS_XML">Windows Security XML</option>
+        </select>
+    </label>
+    <label>Year (Linux only)
+        <input type="number" name="year" value="2026" min="1970" max="9999">
+    </label>
+    <label>Time Zone (Linux only)
+        <input type="text" name="zone" value="UTC">
+    </label>
+    <button type="submit">Upload &amp; Analyze</button>
+</form>
+
+<h2>Recent Imports</h2>
+<table>
+    <thead>
+    <tr><th>File</th><th>Format</th><th>Status</th><th>Accepted / Ignored / Malformed</th><th>Created</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="imp : ${imports}">
+        <td><a th:href="@{/imports/{id}(id=${imp.id})}" th:text="${imp.filename}"></a></td>
+        <td th:text="${imp.sourceFormat}"></td>
+        <td th:text="${imp.status}"></td>
+        <td th:text="${imp.acceptedCount + ' / ' + imp.ignoredCount + ' / ' + imp.malformedCount}"></td>
+        <td th:text="${imp.createdAt}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
