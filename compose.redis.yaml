@@ -1,0 +1,23 @@
+services:
+  redis:
+    image: redis:7.4
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  app:
+    environment:
+      APP_IMPORT_MODE: redis
+      SPRING_DATA_REDIS_HOST: redis
+      MANAGEMENT_HEALTH_REDIS_ENABLED: "true"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  redis-data:

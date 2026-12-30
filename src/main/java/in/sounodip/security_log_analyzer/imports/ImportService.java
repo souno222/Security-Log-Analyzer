@@ -1,5 +1,6 @@
 package in.sounodip.security_log_analyzer.imports;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -14,6 +15,9 @@ public class ImportService {
 
     private final ImportRepository importRepository;
     private final ImportProcessor importProcessor;
+    @Value("${app.import-mode:sync}")
+    String importMode;
+
 
     public ImportService(ImportRepository importRepository, ImportProcessor importProcessor) {
         this.importRepository = importRepository;
@@ -50,7 +54,7 @@ public class ImportService {
                 ? importRepository.findById(newId).orElseThrow()
                 : importRepository.findByFingerprint(fingerprint).orElseThrow();
 
-        if ("PENDING".equals(record.status())) {
+        if ("PENDING".equals(record.status()) && !"redis".equalsIgnoreCase(importMode)) {
             record = importProcessor.process(record.id());
         }
 

@@ -41,6 +41,25 @@ public class ImportRepository {
                 .optional();
     }
 
+    public List<UUID> claimDuePendingImports(int limit) {
+        return jdbc.sql("""
+                UPDATE imports
+                SET dispatch_after = now() + interval '60 seconds'
+                WHERE id IN (
+                    SELECT id
+                    FROM imports
+                    WHERE status = 'PENDING' AND dispatch_after <= now()
+                    ORDER BY created_at ASC
+                    LIMIT :limit
+                    FOR UPDATE SKIP LOCKED
+                )
+                RETURNING id
+                """)
+                .param("limit", limit)
+                .query(UUID.class)
+                .list();
+    }
+
     public Optional<ImportRecord> findByFingerprint(String fingerprint) {
         return jdbc.sql("""
                 SELECT id, fingerprint, filename, source_format, source_year, source_zone,

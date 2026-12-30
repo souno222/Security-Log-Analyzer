@@ -32,8 +32,14 @@ public class ImportController {
     ) throws IOException {
         String filename = file.getOriginalFilename() != null ? file.getOriginalFilename() : "upload";
         var submission = importService.submit(filename, sourceFormat, year, zone, file.getBytes());
+        var record = submission.record();
+        if ("PENDING".equals(record.status())) {
+            return ResponseEntity.accepted()
+                    .header("Location", "/api/imports/" + record.id())
+                    .body(ImportResponse.from(record));
+        }
         HttpStatus status = submission.created() ? HttpStatus.CREATED : HttpStatus.OK;
-        return ResponseEntity.status(status).body(ImportResponse.from(submission.record()));
+        return ResponseEntity.status(status).body(ImportResponse.from(record));
     }
 
     @GetMapping("/{id}")

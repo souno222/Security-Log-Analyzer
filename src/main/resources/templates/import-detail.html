@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<script th:if="${imp.status == 'PENDING'}">
+    setTimeout(() => window.location.reload(), 2000);
+</script>
 <head>
     <meta charset="UTF-8">
     <title>Import Detail</title>
