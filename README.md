@@ -56,6 +56,15 @@ PostgreSQL acts as the **single source of truth** for all imports, normalized ev
 * Docker & Docker Compose
 * Java 21 (only required to run Maven tests locally)
 
+#### Application properties
+```
+spring.application.name=Security_Log_Analyzer
+spring.servlet.multipart.max-file-size=1MB
+spring.servlet.multipart.max-request-size=2MB
+app.import-mode=sync
+management.health.redis.enabled=false
+```
+
 ### Option 1: Synchronous Mode (App + PostgreSQL)
 
 ```bash
